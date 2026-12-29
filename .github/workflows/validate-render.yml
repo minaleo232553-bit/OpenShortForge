@@ -1,0 +1,29 @@
+name: Validate video renderer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg python3-pil fonts-dejavu-core
+      - name: Render and validate
+        run: |
+          python3 -m unittest discover -s tests -v
+          bash render.sh
+          python3 quality_check.py out/park-transformation.mp4 --duration 16
+      - name: Save short-lived preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: park-preview
+          path: |
+            out/park-transformation.mp4
+            out/qa-report/report.json
+            out/qa-report/contact-sheet.jpg
+          retention-days: 1
