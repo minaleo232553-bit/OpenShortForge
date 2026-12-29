@@ -31,6 +31,16 @@ Clone or download the repository into an available Python/Blender-capable coding
 A manual-dispatch preview workflow is included. It is not triggered automatically and does not publish anything. Run only once after testing runner dependencies and checking the repository owner's included Actions compute/storage and budget. A private repository may incur compute/storage charges after included usage. The local render is the default. No new account, paid service, public upload or credential required. The hosted workflow has not been tested yet.
 Never add credentials to source. Keep this separate from unrelated production code. Inspect the MP4 and publish only after approval and relevant platform disclosures.
 
+## Start with a reference video link
+
+Open [reference.html](reference.html) locally in a browser (download the file first; the GitHub source view is not the interactive page). Paste an individual YouTube, TikTok, or Instagram Reel link, optionally add your original idea and observations, choose duration, and copy the generated prompt into your coding assistant. No video is downloaded or analyzed by this page itself. Review the reference using authorized viewing or an available analysis tool and adapt high-level creative techniques into original work, not a copy.
+
+Python users can create the same private reference brief:
+```bash
+python3 reference.py --url "https://www.youtube.com/shorts/abcdefghijk" --idea "An original comedy story" --seconds 20 --output out/reference-brief.json
+```
+(The example URL is illustrative.) The brief starts as awaiting reference review. If playback is unavailable, use creator observations or authorized supplied footage; do not infer the visuals from the title. Do not commit private briefs or original media.
+
 ## Engagement planning: hooks, retention, storytelling, comments
 
 Use the optional creator-authored engagement plan before rendering. The planner validates the timing of the hook, curiosity loops and their delivered-payoff plan, purposeful pacing beats, stakes, turning points, emotional arc and a genuine post-payoff comment prompt with bias/fairness checks. It does not predict virality or measure dopamine. See [ENGAGEMENT.md](ENGAGEMENT.md) for an editable example and mandatory human review.
@@ -54,8 +64,9 @@ python3 quality_check.py out/repaired.mp4
 ```
 It fixes framing/codec/frame-rate formats non-destructively but does not invent missing speech, remove content errors or guarantee engagement. Human/coding-agent visual review is still mandatory.
 
-## Local test results (preview v0.3)
-- 29 automated tests passed (including twelve engagement-planning and six policy-review cases). The new planning cases cover a valid example and reject timing mismatch, late/mismatched hooks, unresolved loops, missing interruption, invalid turning points, early CTA, duplicate viewpoints, and missing tradeoffs. Existing tests cover: valid render, incorrect duration, landscape, corrupt video, missing required sound, sampled black/frozen footage, review/export gate and hash mismatch, non-destructive format repair, narration timing/captions, and offline voice generation.
+## Local test results (preview v0.4)
+- 35 automated Python tests passed, including six reference-link and brief-generation tests. The original 29 automated tests passed (including twelve engagement-planning and six policy-review cases). The new planning cases cover a valid example and reject timing mismatch, late/mismatched hooks, unresolved loops, missing interruption, invalid turning points, early CTA, duplicate viewpoints, and missing tradeoffs. Existing tests cover: valid render, incorrect duration, landscape, corrupt video, missing required sound, sampled black/frozen footage, review/export gate and hash mismatch, non-destructive format repair, narration timing/captions, and offline voice generation.
+- The reference form JavaScript passed URL and prompt-generation checks in Node.js; full browser playback and device interaction still require verification.
 - Construction demo: 16.000 seconds, 720 × 1280, H.264, 24 fps, 384 frames, complete decode.
 - Narrated variant: same video, 16.000 seconds of AAC audio, selectable English subtitle stream and separately exported SRT. QA passed. Peak -1.2 dBFS; mean -18.1 dBFS. Visual sample frames and timed script reviewed; naturalness/pronunciation require listening and approval.
 - No paid API, no platform credentials, no remote workflow run, no account connection and no public upload. This is a local working prototype (not a hosted website or a complete video-generation service).

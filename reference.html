@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenShortForge — Reference Video Brief</title>
+<style>
+:root{color-scheme:dark;--ink:#f0f5ff;--muted:#b9c4d7;--accent:#72e4bc;--panel:#172335}
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:#0b1421;color:var(--ink);margin:0;padding:24px}
+main{max-width:780px;margin:auto}h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:.4em 0}
+.badge{font-size:.82rem;color:var(--accent);font-weight:750;letter-spacing:.1em}p{color:var(--muted)}
+section{background:var(--panel);padding:22px;border:1px solid #30465b;border-radius:16px;margin:24px 0}
+label{display:block;font-weight:650;margin:14px 0 6px}input,textarea{display:block;width:100%;padding:12px;color:var(--ink);background:#0d1827;border:1px solid #41576e;border-radius:9px;font:inherit}
+textarea{resize:vertical;min-height:88px}input:focus,textarea:focus,button:focus{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:700;color:#0a2820;background:var(--accent);border:0;border-radius:9px;padding:12px 18px;cursor:pointer;margin:16px 8px 0 0}
+button.secondary{background:#263c52;color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+#result{min-height:290px;font-family:ui-monospace,monospace;font-size:.9rem}#status{min-height:1.5em;color:var(--accent)}.error{color:#ffbbbb!important}
+</style>
+</head>
+<body><main>
+<div class="badge">OPENSHORTFORGE · CREATOR TOOLS</div>
+<h1>Start with a reference video.</h1>
+<p>Paste a public video link. Build a private brief for your coding assistant to study the format and create something original.</p>
+<section aria-label="Reference details">
+<form id="form">
+<label for="url">Reference video link</label>
+<input id="url" type="url" required placeholder="https://youtube.com/shorts/…" autocomplete="off">
+<p>YouTube, TikTok and Instagram Reels. No media is downloaded; tracking parameters are removed.</p>
+<label for="idea">Your new video idea (optional)</label>
+<textarea id="idea" maxlength="4000" placeholder="A funny original story about a beginner footballer"></textarea>
+<label for="observations">What do you like about the reference? (optional)</label>
+<textarea id="observations" maxlength="4000" placeholder="Fast opening, reaction close-ups, unexpected ending; describe the technique, not the original dialogue"></textarea>
+<label for="seconds">Target length (seconds)</label>
+<input id="seconds" type="number" min="5" max="180" step="1" value="30" required>
+<button type="submit">Build original-video brief</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section aria-label="Output">
+<label for="result">Copy this prompt into your coding assistant</label>
+<textarea id="result" readonly placeholder="Your prompt will appear here."></textarea>
+<button id="copy" disabled>Copy prompt</button>
+<button id="download" class="secondary" disabled>Download private brief</button>
+<p>This page does not watch or analyze the linked video itself. The prompt asks the creator or a capable authorized assistant to review it and identify high-level techniques, then make a new original video. It does not post anything.</p>
+</section></main>
+<script>
+function normalizeReference(raw) {
+  if (typeof raw !== "string" || !raw.trim() || raw.length > 2048 || /[\\\x00-\x1f]/.test(raw)) throw Error("Enter a valid public video link.");
+  let u;
+  try { u = new URL(raw.trim()); } catch (_) { throw Error("Enter a valid HTTPS video link."); }
+  if (u.protocol !== "https:" || u.username || u.password || u.port || /^https:\/\/[^/]*:\d+/i.test(raw.trim())) throw Error("Use an HTTPS video link without credentials or ports.");
+  const h = u.hostname.toLowerCase(), p = u.pathname.replace(/^\/+|\/+$/g,"").split("/");
+  if (["youtube.com","www.youtube.com","m.youtube.com","youtu.be"].includes(h)) {
+    let id = "";
+    if(h==="youtu.be"&&p.length===1)id=p[0];
+    else if(h!=="youtu.be"&&p.length===1&&p[0]==="watch"&&u.searchParams.getAll("v").length===1)id=u.searchParams.get("v");
+    else if(h!=="youtu.be"&&p.length===2&&["shorts","live","embed"].includes(p[0]))id=p[1];
+    if(/^[A-Za-z0-9_-]{11}$/.test(id))return ["YouTube","https://www.youtube.com/watch?v="+id];
+  }
+  const name=/^[A-Za-z0-9._-]+$/;
+  if(["tiktok.com","www.tiktok.com","m.tiktok.com"].includes(h)){
+    if(p.length===3&&p[0].startsWith("@")&&name.test(p[0].slice(1))&&p[1]==="video"&&/^[0-9]{8,24}$/.test(p[2]))return ["TikTok","https://www.tiktok.com/"+p[0]+"/video/"+p[2]];
+    if(p.length===2&&p[0]==="t"&&name.test(p[1]))return ["TikTok","https://www.tiktok.com/t/"+p[1]+"/"];
+  }
+  if(["vm.tiktok.com","vt.tiktok.com"].includes(h)&&p.length===1&&name.test(p[0]))return ["TikTok","https://"+h+"/"+p[0]+"/"];
+  if(["instagram.com","www.instagram.com"].includes(h)&&p.length===2&&["reel","reels"].includes(p[0])&&/^[A-Za-z0-9_-]{5,64}$/.test(p[1]))return ["Instagram","https://www.instagram.com/reel/"+p[1]+"/"];
+  throw Error("Use an individual YouTube, TikTok or Instagram Reel link.");
+}
+function buildBrief(raw,idea,observations,seconds){
+  const [platform,link]=normalizeReference(raw); if(!Number.isInteger(seconds)||seconds<5||seconds>180)throw Error("Choose a duration from 5 to 180 seconds.");
+  idea=idea.trim();observations=observations.trim();
+  const prompt=`Use OpenShortForge to plan an original ${seconds}-second 9:16 video.
+Reference (${platform}): ${link}
+New subject or concept: ${idea||"Propose an original subject that suits the reference format."}
+Creator's observations: ${observations||"None supplied yet."}
+
+First establish what can actually be observed using authorized viewing or official analysis tools. If only metadata is available, label it as metadata; do not claim to have watched or heard the video. If access fails, ask for creator observations or authorized footage instead of scraping or downloading.
+
+Break down high-level creative techniques: first-second hook, curiosity gap and eventual payoff, pacing and pattern changes, visual genre/framing/shot rhythm, voiceover delivery (not voice identity), stakes, turning point, ending and a meaningful comment question. Separate observations from inferences. Then propose a materially different original subject, scenes, script, characters, visuals, editing and ending. No copying distinctive scenes, dialogue, music, clips, branding or identities; use original or rights-cleared assets. Do not reproduce protected music or fetch it from the link. Use the engagement planner and monetization review; render a private preview, inspect actual playback and QA, and wait for approval before posting. Do not promise views or monetization.`;
+  return {status:"awaiting_reference_review",platform,reference_url:link,target_duration_seconds:seconds,original_subject:idea,creator_observations:observations,reference_reviewed:false,prompt,privacy:"Keep this brief private; it may contain unpublished ideas."};
+}
+if(typeof document!=="undefined"){
+ const form=document.getElementById("form"),result=document.getElementById("result"),status=document.getElementById("status"),copy=document.getElementById("copy"),download=document.getElementById("download"); let latest=null;
+ const field=id=>document.getElementById(id).value;
+ form.addEventListener("submit",event=>{
+  event.preventDefault();status.classList.remove("error");
+  try{latest=buildBrief(field("url"),field("idea"),field("observations"),Number(field("seconds")));result.value=latest.prompt;copy.disabled=download.disabled=false;status.textContent="Brief ready. Reference review is still required."}
+  catch(e){latest=null;result.value="";copy.disabled=download.disabled=true;status.classList.add("error");status.textContent=e.message}
+ });
+ copy.addEventListener("click",async()=>{if(!latest)return;try{await navigator.clipboard.writeText(latest.prompt);status.textContent="Prompt copied."}catch(e){result.focus();result.select();status.textContent="Select and copy the highlighted prompt."}});
+ download.addEventListener("click",()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)+"\n"],{type:"application/json"}));const anchor=document.createElement("a");anchor.href=url;anchor.download="reference-brief.json";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),100);});
+}
+</script>
+</body></html>
