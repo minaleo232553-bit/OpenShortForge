@@ -1,0 +1,55 @@
+{
+  "duration": 16,
+  "hook": {
+    "start": 0.15,
+    "end": 3.15,
+    "medium": "spoken",
+    "evidence": "A flooded lot. A fresh start.",
+    "curiosity_question": "Can this flooded lot become a welcoming community park?",
+    "promise": "Show the original problem, visible work, and completed design within the clip.",
+    "emotion": "Concern followed by hopeful curiosity",
+    "viewer_reward": "A clear, satisfying before-and-after transformation."
+  },
+  "retention": {
+    "rhythm": "Hold the problem just long enough to read, then advance the construction in recognizable stages, ending with a calm reveal.",
+    "payoff_timing_reason": "The reveal follows the actual visual transformation, not an artificial delay.",
+    "beats": [
+      {"time": 0.15, "kind": "hook", "action": "Show flooded lot and opening narration.", "viewer_value": "Immediate problem and promise."},
+      {"time": 3.3, "kind": "progress", "action": "Drain water and clear debris.", "viewer_value": "Visible progress toward the promise."},
+      {"time": 6.6, "kind": "interruption", "action": "Shift from clearing to constructing paths and grass.", "viewer_value": "Fresh action makes the next stage understandable."},
+      {"time": 11.2, "kind": "payoff", "action": "Reveal the completed park.", "viewer_value": "Resolve the central question."},
+      {"time": 14, "kind": "cta", "action": "Hold proposed on-screen discussion text for readability; extend or retime if needed.", "viewer_value": "Invites a choice about a future design."}
+    ],
+    "open_loops": [
+      {"question": "Can this flooded lot become a welcoming community park?", "opens_at": 0.15, "closes_at": 11.2, "resolution": "Show the finished community park with paths and green space."}
+    ]
+  },
+  "story": {
+    "stakes": "A flooded vacant lot is unusable; this fictional concept turns it into a shared place.",
+    "turning_points": [
+      {"time": 6.6, "change": "After clearing the debris, construction begins.", "consequence": "The space starts to look usable."}
+    ],
+    "details": ["Standing water and old debris", "New paths and safe flooring", "Green grass and community space"],
+    "emotional_arc": ["Concern at the flooded space", "Hope as progress becomes visible", "Satisfaction at the completed park"]
+  },
+  "payoff": {
+    "start": 11.2,
+    "end": 14,
+    "medium": "visual",
+    "evidence": "Show a complete park, not just a teaser.",
+    "answer": "Yes, in this original animated concept, the lot has become a park."
+  },
+  "comments": {
+    "start": 14,
+    "end": 16,
+    "medium": "visual",
+    "evidence": "What park feature would you add?",
+    "question": "What park feature would you add?",
+    "mode": "open_question",
+    "inclusive_identity": "Invite anyone who uses or designs community spaces; do not shame those with different needs.",
+    "viewer_value": "Collect practical ideas for a genuinely different future design.",
+    "perspectives": ["Shaded seating and accessible paths", "A safe play area for families", "Green space for exercise"],
+    "bias_check": "Avoid assuming all park users have the same age, mobility or priorities.",
+    "fairness_review": "Distinguish the fictional concept from a documented construction project and consider varied community needs."
+  }
+}
