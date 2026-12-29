@@ -16,3 +16,9 @@ Example prompt to a coding agent:
 "Use this project to make a new 15-second original vertical 3D animation with a strong first-second hook, clear action and a satisfying finish. Make a fresh scene, run the tests, render it, inspect the video/contact sheet, fix any mistakes you can verify, and return the final MP4 and QA report. Do not publish."
 
 Before the export gate, read [MONETIZATION.md](MONETIZATION.md) and official YouTube guidance. Help the creator accurately document original value, material differences from recent uploads, rights for each asset, title/thumbnail truthfulness, no spam or detection evasion, AI-use disclosure, audience classification and advertiser suitability. Refuse to mark a repetitive low-effort template flood or copied work as ready. Never fill approval checkboxes as if the creator reviewed the exact video when they have not. Do not claim certification or guaranteed earnings.
+
+## Clean original renders and watermark QA
+
+- A reference video is for creative analysis only. Do not include or recreate its creator watermark, social handle, logo, platform overlay, or branded outro in a newly generated video. Create original clean scenes using original or rights-cleared assets and an authorized export option.
+- Inspect the opening, ending, all frame corners and any moving overlays during playback. If an unwanted reference mark appears in a new original scene, correct the prompt/composition and re-render; do not crop, blur, or erase ownership, required service watermarks, authenticity metadata, or AI provenance from third-party media. If a provider requires a mark, retain it or use an authorized clean-export renderer. Keep required credits and AI disclosures.
+- Do not approve the exact output for publishing until these visual checks pass. This is a creator-review requirement, not an automatic watermark detector.
