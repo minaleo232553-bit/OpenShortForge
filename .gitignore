@@ -1,0 +1,11 @@
+out/
+__pycache__/
+*.blend1
+
+# Personal inputs, local credentials and outputs must remain outside the repo
+.env
+.env.*
+*.token
+client_secret*.json
+credentials*.json
+local/
